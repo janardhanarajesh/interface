@@ -1,8 +1,16 @@
 #ConfigurePins{
-    height: 220px;
-    width: 150px;
+    height: 300px;
+    width: 50%;
     background-color: darkgray;
     border-radius: 10px ;
     box-shadow: 1px 1px 1px black;
-
+}
+select{
+    width: 60%;
+}
+.pin-buttons{
+    display: inline;
+}
+.submit-btn{
+    display: block;
 }
