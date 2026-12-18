@@ -4,9 +4,18 @@ const confi = document.getElementById("ConfigurePins");
 
 let dct = {};
 
+const API = "https://interface-api.vercel.app";
+
+
+// ==================================
+// 1. UPLOAD PIN DICTIONARY
+// ==================================
+
 async function uploadDictionary() {
+
     try {
-        const response = await fetch("https://interface-api.vercel.app/updat", {
+
+        const response = await fetch(API + "/updat", {
             method: "POST",
             headers: {
                 "Content-Type": "application/json"
@@ -15,19 +24,29 @@ async function uploadDictionary() {
         });
 
         const result = await response.json();
+
         console.log("Uploaded:", result);
 
-    } catch (error) {
-        console.log("Upload failed:", error);
     }
+    catch (error) {
+
+        console.log("Upload failed:", error);
+
+    }
+
 }
 
-// Only ONE upload interval
 setInterval(uploadDictionary, 500);
+
+
+// ==================================
+// 2. BOARD CONFIGURATION
+// ==================================
 
 function BoardSelect() {
 
     const boardType = board.value;
+
     confi.innerHTML = "";
 
     if (boardType === "esp8266") {
@@ -41,10 +60,14 @@ function BoardSelect() {
         ];
 
         for (let i of pinnum) {
+
             let opt = document.createElement("option");
+
             opt.value = i;
             opt.innerText = i;
+
             pins.appendChild(opt);
+
         }
 
         confi.appendChild(pins);
@@ -73,13 +96,18 @@ function BoardSelect() {
                 pinn.className = "pin-select";
 
                 for (let k of pin) {
+
                     let opt = document.createElement("option");
+
                     opt.value = k;
                     opt.textContent = k;
+
                     pinn.appendChild(opt);
+
                 }
 
                 confi.appendChild(pinn);
+
             }
 
             let sub = document.createElement("button");
@@ -93,14 +121,15 @@ function BoardSelect() {
 
                 e.preventDefault();
 
-                const oldButtons = confi.querySelector(".pin-buttons");
+                const oldButtons =
+                    confi.querySelector(".pin-buttons");
 
                 if (oldButtons) oldButtons.remove();
 
                 const buts = document.createElement("div");
+
                 buts.className = "pin-buttons";
 
-                // Reset the dictionary for the new configuration
                 dct = {};
 
                 for (let i = 0; i < num; i++) {
@@ -109,21 +138,24 @@ function BoardSelect() {
                         document.getElementById("pin" + i).value;
 
                     if (selectedPin === "--Pin--") {
+
                         alert("Please select all pins");
                         return;
+
                     }
 
                     if (selectedPin in dct) {
+
                         alert("Please select different pins");
                         return;
+
                     }
 
-                    // Initialize every selected pin to LOW
                     dct[selectedPin] = 0;
 
                     let but = document.createElement("button");
 
-                    but.innerText = selectedPin;
+                    but.innerText = selectedPin + " OFF";
                     but.type = "button";
 
                     but.addEventListener("click", function () {
@@ -131,21 +163,98 @@ function BoardSelect() {
                         dct[selectedPin] =
                             dct[selectedPin] === 1 ? 0 : 1;
 
-                        console.log("Current dictionary:", dct);
+                        but.innerText =
+                            selectedPin +
+                            (dct[selectedPin] === 1 ? " ON" : " OFF");
 
                         uploadDictionary();
+
                     });
 
                     buts.appendChild(but);
+
                 }
 
                 confi.appendChild(buts);
 
-                // Send initial pin states immediately
                 uploadDictionary();
+
             });
+
         });
+
     }
 
-    console.log(boardType);
 }
+
+
+// ==================================
+// 3. READ ALL ESP8266 PIN VALUES
+// ==================================
+
+async function ReadESPData() {
+
+    try {
+
+        const response = await fetch(API + "/getdata");
+
+        if (!response.ok) {
+
+            throw new Error("Server error");
+
+        }
+
+        const data = await response.json();
+
+        const container =
+            document.getElementById("pinReadings");
+
+        container.innerHTML = "";
+
+        const allPins = [
+            "D0", "D1", "D2", "D3",
+            "D4", "D5", "D6", "D7",
+            "D8", "TX", "RX", "A0"
+        ];
+
+        allPins.forEach(pin => {
+
+            const value = data[pin] ?? "--";
+
+            const item = document.createElement("div");
+
+            item.className = "pin-reading";
+
+            item.innerHTML = `
+                <strong>${pin}</strong>
+                <span>${value}</span>
+            `;
+
+            container.appendChild(item);
+
+        });
+
+        document.getElementById("connection").textContent =
+            "Connected";
+
+    }
+
+    catch (error) {
+
+        document.getElementById("connection").textContent =
+            "Disconnected";
+
+        console.log("Reading error:", error);
+
+    }
+
+}
+
+
+// ==================================
+// 4. AUTOMATIC DATA UPDATE
+// ==================================
+
+setInterval(ReadESPData, 500);
+
+ReadESPData();
