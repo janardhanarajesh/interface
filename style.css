@@ -1,16 +1,86 @@
-#ConfigurePins{
-    height: 300px;
+
+#ConfigurePins {
+    min-height: 300px;
     width: 50%;
     background-color: darkgray;
-    border-radius: 10px ;
+    border-radius: 10px;
     box-shadow: 1px 1px 1px black;
+    padding: 15px;
 }
-select{
+
+select {
     width: 60%;
+    padding: 8px;
+    margin: 8px;
 }
-.pin-buttons{
-    display: inline;
+
+.pin-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 15px;
 }
-.submit-btn{
-    display: block;
+
+.pin-buttons button,
+.submit-btn {
+    padding: 10px 18px;
+    margin: 5px;
+    cursor: pointer;
+}
+
+#espData {
+    width: 50%;
+    max-width: 450px;
+    background: #eeeeee;
+    padding: 15px;
+    border-radius: 10px;
+    text-align: left;
+    box-shadow: 1px 1px 5px gray;
+}
+
+#espData p {
+    background: white;
+    padding: 12px;
+    border-radius: 5px;
+}
+
+#espData span {
+    float: right;
+    font-weight: bold;
+    color: blue;
+}
+
+@media (max-width: 600px) {
+
+    #ConfigurePins,
+    #espData {
+        width: 90%;
+        box-sizing: border-box;
+    }
+
+}
+#pinReadings {
+    width: 50%;
+    margin: auto;
+}
+
+.pin-reading {
+    display: flex;
+    justify-content: space-between;
+    padding: 12px;
+    margin: 6px;
+    background: #eeeeee;
+    border-radius: 8px;
+}
+
+.pin-reading span {
+    font-weight: bold;
+    color: blue;
+}
+
+@media(max-width:600px) {
+    #pinReadings {
+        width: 90%;
+    }
 }
