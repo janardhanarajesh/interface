@@ -1,28 +1,71 @@
+
 <!DOCTYPE html>
 <html>
-    <head>
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>
-            Control Me
-        </title>
-        <link rel="stylesheet" href="style.css">
-        <link rel="icon" type="image/png" href="esp.jpeg">
-    </head>
-    <body>
-        <center>
-        <div>
-        <br>
-            <form id="ConfigurePins">
-            <br>
-                <select onchange="BoardSelect()" id="boardType">
-                    <option value="">--board--</option>
-                    <option value="esp8266">esp8266</option>
-                </select>
-                
-            </form>
-        </div>
-        </center>
-        <script src="script.js"></script>
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ESP8266 Control & Monitoring</title>
+    <link rel="stylesheet" href="style.css">
+</head>
 
-    </body>
+<body>
+
+    <center>
+        <div>
+
+            <br>
+
+            <!-- Board Configuration -->
+            <form id="ConfigurePins">
+
+                <br>
+
+                <select onchange="BoardSelect()" id="boardType">
+                    <option value="">-- Select Board --</option>
+                    <option value="esp8266">ESP8266</option>
+                </select>
+
+            </form>
+
+            <br><br>
+
+            <!-- ESP8266 Live Data -->
+            <h2>ESP8266 Live Pin Monitoring</h2>
+
+            <div id="espData">
+
+                <div id="pinReadings">
+
+                    <p>D0: <span>--</span></p>
+                    <p>D1: <span>--</span></p>
+                    <p>D2: <span>--</span></p>
+                    <p>D3: <span>--</span></p>
+                    <p>D4: <span>--</span></p>
+                    <p>D5: <span>--</span></p>
+                    <p>D6: <span>--</span></p>
+                    <p>D7: <span>--</span></p>
+                    <p>D8: <span>--</span></p>
+                    <p>TX: <span>--</span></p>
+                    <p>RX: <span>--</span></p>
+                    <p>A0: <span>--</span></p>
+
+                </div>
+
+                <p>
+                    WiFi:
+                    <span id="wifi_status">--</span>
+                </p>
+
+                <p>
+                    Connection:
+                    <span id="connection">Connecting...</span>
+                </p>
+
+            </div>
+
+        </div>
+    </center>
+
+    <script src="script.js"></script>
+
+</body>
 </html>
